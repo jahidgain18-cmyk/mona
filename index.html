@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kochi ⏳</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500&display=swap" rel="stylesheet">
+
+<style>
+body {
+    margin: 0;
+    height: 100vh;
+    background: black;
+    overflow: hidden;
+    font-family: 'Poppins', sans-serif;
+    color: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+/* container */
+.container {
+    width: 90%;
+    max-width: 350px;
+}
+
+/* text */
+.text {
+    font-size: 1.2rem;
+    opacity: 0.8;
+}
+
+/* pulse */
+.pulse {
+    animation: pulse 1s infinite;
+}
+
+@keyframes pulse {
+    0% {opacity: 0.4;}
+    50% {opacity: 1;}
+    100% {opacity: 0.4;}
+}
+
+/* zoom effect */
+.zoom {
+    animation: zoom 2s forwards;
+}
+@keyframes zoom {
+    from {transform: scale(0.5); opacity: 0;}
+    to {transform: scale(1.2); opacity: 1;}
+}
+
+/* countdown */
+.countdown {
+    font-size: 2rem;
+    margin-top: 20px;
+    color: #ffd369;
+}
+
+/* flash */
+.flash {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: white;
+    opacity: 0;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<div id="start">
+    <div class="text pulse">⏳ Tap to begin...</div>
+</div>
+
+<div id="phase1" style="display:none;">
+    <div class="text pulse">Time is moving...</div>
+</div>
+
+<div id="phase2" style="display:none;">
+    <div class="text zoom">Something is coming...</div>
+</div>
+
+<div id="final" style="display:none;">
+    <div class="countdown" id="countdown"></div>
+</div>
+
+</div>
+
+<div class="flash" id="flash"></div>
+
+<script>
+document.body.addEventListener("click", startSequence);
+
+let started=false;
+
+function startSequence(){
+    if(started) return;
+    started=true;
+
+    start.style.display="none";
+    phase1.style.display="block";
+
+    setTimeout(()=>{
+        phase1.style.display="none";
+        phase2.style.display="block";
+    },2000);
+
+    setTimeout(()=>{
+        phase2.style.display="none";
+        flashScreen();
+    },4000);
+}
+
+// flash effect
+function flashScreen(){
+    const flash=document.getElementById("flash");
+    flash.style.opacity=1;
+
+    setTimeout(()=>{
+        flash.style.opacity=0;
+        showCountdown();
+    },300);
+}
+
+// show countdown
+function showCountdown(){
+    final.style.display="block";
+    startCountdown();
+}
+
+// countdown
+function startCountdown(){
+    const birthday=new Date("April 15, 2026 00:00:00").getTime();
+
+    setInterval(()=>{
+        const now=new Date().getTime();
+        const gap=birthday-now;
+
+        const d=Math.floor(gap/(1000*60*60*24));
+        const h=Math.floor((gap/(1000*60*60))%24);
+        const m=Math.floor((gap/(1000*60))%60);
+        const s=Math.floor((gap/1000)%60);
+
+        countdown.innerText =
+        d+"d : "+h+"h : "+m+"m : "+s+"s";
+
+        if(gap<0){
+            countdown.innerText="🎉 IT'S TIME 🎉";
+        }
+    },1000);
+}
+</script>
+
+</body>
+</html>
